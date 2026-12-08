@@ -244,7 +244,7 @@ def build_report():
     # Running Header & Footer (pages 2+)
     hp = sec.header.paragraphs[0]
     hp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    hr = hp.add_run("电子科技大学课程实验报告  |  基于声学特征分析的抗噪语音交互系统（ESP32-P4）")
+    hr = hp.add_run("电子科技大学《智能嵌入式系统设计》课程设计报告  |  语音交互与嵌入式集成（ESP32-P4）")
     set_run_font(hr, cn_font="微软雅黑", en_font="Segoe UI", size_pt=8.5, color=MUTED)
 
     fp = sec.footer.paragraphs[0]
@@ -274,20 +274,20 @@ def build_report():
     p_tag = doc.add_paragraph()
     p_tag.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_tag.paragraph_format.space_after = Pt(12)
-    r = p_tag.add_run("课程综合设计与算法验证报告")
+    r = p_tag.add_run("《智能嵌入式系统设计》课程设计报告")
     set_run_font(r, cn_font="微软雅黑", en_font="Segoe UI", size_pt=14, bold=True, color=BLUE)
 
     p_title = doc.add_paragraph()
     p_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_title.paragraph_format.space_after = Pt(8)
-    r = p_title.add_run("基于声学特征分析的抗噪语音交互系统")
-    set_run_font(r, cn_font="微软雅黑", en_font="Segoe UI", size_pt=21, bold=True, color=DARK)
+    r = p_title.add_run("语音交互与嵌入式集成")
+    set_run_font(r, cn_font="微软雅黑", en_font="Segoe UI", size_pt=22, bold=True, color=DARK)
 
     p_title2 = doc.add_paragraph()
     p_title2.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_title2.paragraph_format.space_after = Pt(36)
-    r = p_title2.add_run("ESP32-P4 端侧离线抗噪语音交互终端设计与 MFCC 算法定量验证")
-    set_run_font(r, cn_font="微软雅黑", en_font="Segoe UI", size_pt=12, bold=False, color=MUTED)
+    p_title2.paragraph_format.space_after = Pt(32)
+    r = p_title2.add_run("基于声学特征分析的 ESP32-P4 端侧离线抗噪语音交互系统与 MFCC 算法验证")
+    set_run_font(r, cn_font="微软雅黑", en_font="Segoe UI", size_pt=11.5, bold=False, color=MUTED)
 
     # Team & Meta Table on Cover
     cover_rows = [
@@ -298,7 +298,9 @@ def build_report():
     add_styled_table(doc, ["角色", "姓名", "学号"], cover_rows, [1.5, 2.0, 2.6], center_cols=[0, 1, 2])
 
     meta_rows = [
-        ["课程名称", "语音交互简介 / 嵌入式语音信号处理"],
+        ["课程名称", "智能嵌入式系统设计"],
+        ["课设名称", "语音交互与嵌入式集成"],
+        ["具体课题", "基于声学特征分析的抗噪语音交互系统"],
         ["硬件平台", "ESP32-P4-Function-EV-Board (rev v1.3)、ES8311、128×64 SSD1306 OLED"],
         ["软件框架", "ESP-IDF v5.5.6 · ESP-SR v2.6.2 (NSNet2 + VADNet1 + MultiNet7) · Python 3.12"],
         ["唤醒词设置", "电子科大（4 音节自定义唤醒词，支持 12 类指令 / 73 条容错短语）"],
@@ -308,7 +310,7 @@ def build_report():
 
     p_date = doc.add_paragraph()
     p_date.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_date.paragraph_format.space_before = Pt(32)
+    p_date.paragraph_format.space_before = Pt(20)
     r = p_date.add_run("2026 年 12 月  ·  中国 · 成都")
     set_run_font(r, cn_font="微软雅黑", en_font="Segoe UI", size_pt=11, color=MUTED)
 
@@ -341,7 +343,7 @@ def build_report():
     add_heading_2(doc, "1.1 课程任务要求（对应课程 PPT 案例 1 · 第 42 页）")
     add_body(
         doc,
-        "在电子竞赛答辩现场或工业厂房中，麦克风采集的语音往往混杂风机、电源工频及人群交谈等复杂背景噪声。围绕课程作业要求，本系统需实现三大核心目标：（1）构建一套能在嘈杂环境下离线稳定工作的抗噪语音控制系统；（2）配置 3~4 音节自定义唤醒词（采用 4 音节“电子科大”以显著降低短词误触发率）；（3）完成独立的 MFCC 声学特征验证报告，涵盖 WAV 音频读取、预加重、分帧加窗、梅尔滤波器组、MFCC 热力图绘制及抗噪效果测试。"
+        "在电子竞赛答辩现场或工业厂房中，麦克风采集的语音往往混杂风机、电源工频及人群交谈等复杂背景噪声。围绕《智能嵌入式系统设计》课程“语音交互与嵌入式集成”课设任务要求，本系统需实现三大核心目标：（1）构建一套能在嘈杂环境下离线稳定工作的抗噪语音控制系统；（2）配置 3~4 音节自定义唤醒词（采用 4 音节“电子科大”以显著降低短词误触发率）；（3）完成独立的 MFCC 声学特征验证报告，涵盖 WAV 音频读取、预加重、分帧加窗、梅尔滤波器组、MFCC 热力图绘制及抗噪效果测试。"
     )
 
     add_heading_2(doc, "1.2 端侧神经网络方案与传统模块方案对比")

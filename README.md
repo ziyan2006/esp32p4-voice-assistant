@@ -1,6 +1,6 @@
 # ESP32-P4 端侧离线抗噪语音交互系统
 
-> 电子科技大学《语音交互简介》课程综合设计 · 基于 **ESP32-P4-Function-EV-Board (rev v1.3)** + **ESP-SR (`NSNet2` + `VADNet1` + `MultiNet7`)** + **50 FPS 双主题 SSD1306 OLED** + **MFCC 声学特征定量验证**
+> 电子科技大学《智能嵌入式系统设计》课程设计 —— **语音交互与嵌入式集成** · 基于 **ESP32-P4-Function-EV-Board (rev v1.3)** + **ESP-SR (`NSNet2` + `VADNet1` + `MultiNet7`)** + **50 FPS 双主题 SSD1306 OLED** + **MFCC 声学特征定量验证**
 
 ## 小组成员
 
