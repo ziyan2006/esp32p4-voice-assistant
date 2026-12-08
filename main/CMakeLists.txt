@@ -1,0 +1,35 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "audio_hal.c"
+        "voice_prompts.c"
+        "fft_spectrum.c"
+        "oled_ui.c"
+        "sample_recorder.c"
+    INCLUDE_DIRS "."
+    REQUIRES
+        nvs_flash
+        mbedtls
+        esp_timer
+        esp_driver_i2c
+        esp_driver_i2s
+        espressif__esp32_p4_function_ev_board
+        espressif__esp-sr
+        espressif__esp_codec_dev
+    EMBED_FILES
+        "audio_clips/boot.pcm"
+        "audio_clips/wake.pcm"
+        "audio_clips/spectrum.pcm"
+        "audio_clips/timer_go.pcm"
+        "audio_clips/timer_pa.pcm"
+        "audio_clips/timer_dn.pcm"
+        "audio_clips/vol_up.pcm"
+        "audio_clips/vol_down.pcm"
+        "audio_clips/home.pcm"
+        "audio_clips/rec_go.pcm"
+        "audio_clips/rec_done.pcm"
+        "audio_clips/ns_on.pcm"
+        "audio_clips/ns_off.pcm"
+        "audio_clips/theme_b.pcm"
+        "audio_clips/theme_c.pcm"
+)
